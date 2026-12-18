@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- The Mac app's entitlements (tauri.macos.conf.json). With the hardened runtime, an app needs
+     this one to use Location Services (agents' get_location); without it macOS gives no position. -->
+<plist version="1.0">
+<dict>
+	<key>com.apple.security.personal-information.location</key>
+	<true/>
+</dict>
+</plist>

@@ -1,0 +1,68 @@
+[package]
+name = "alienlink"
+version = "0.1.0"
+description = "AlienLink: a desktop app for running local AI models and agents"
+authors = ["AlienLink"]
+license = "Apache-2.0"
+edition = "2024"
+
+[lib]
+# The `_lib` suffix keeps the lib name distinct from the bin name (cargo issue #8519 on Windows).
+name = "alienlink_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+tokio-util = "0.7"
+reqwest = { version = "0.13", features = ["json", "stream"] }
+futures-util = "0.3"
+anyhow = "1"
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+regex = "1"
+walkdir = "2"
+dunce = "1"
+html2text = "0.17"
+urlencoding = "2"
+sysinfo = "0.40"
+base64 = "0.23"
+# Exact text on generated pictures: PNG decode/encode, and drawing glyphs from a system font.
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+# API keys for cloud AI services, kept in Windows Credential Manager / the macOS Keychain.
+keyring = { version = "3", features = ["windows-native", "apple-native"] }
+ab_glyph = "0.2"
+# SHA-256 for checking downloads. Already built for HTTPS (rustls), with these same features.
+aws-lc-rs = { version = "1", default-features = false, features = ["aws-lc-sys", "prebuilt-nasm"] }
+
+# Core Location, for where the Mac is (agents' get_location).
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-foundation = "0.3"
+objc2-core-location = "0.3"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+  "Win32_Foundation",
+  "Win32_Security",
+  "Win32_System_JobObjects",
+] }
+
+# Development builds: optimize the libraries (TLS, HTTP, JSON, regex) but not AlienLink itself,
+# which stays quick to rebuild and debug. Unoptimized TLS held model downloads to 1-2 MB/s.
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true

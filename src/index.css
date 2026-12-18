@@ -1,0 +1,99 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* AlienLink palette: deep space neutrals with a signal-green accent. */
+@theme {
+  --color-bg: #0e1012;
+  --color-panel: #15181b;
+  --color-raised: #1c2024;
+  --color-hover: #23282d;
+  --color-line: #2a3036;
+  --color-ink: #e6e9ec;
+  --color-muted: #9aa3ab;
+  --color-faint: #6b747c;
+  --color-accent: #5ee39a;
+  --color-accent-strong: #3fcf82;
+  --color-accent-ink: #06210f;
+  --color-warn: #f5c451;
+  --color-danger: #f2777a;
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Code", "Cascadia Mono", Consolas, ui-monospace, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: dark;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 35%, transparent);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
+
+/* Markdown in chat */
+.md {
+  --tw-prose-body: var(--color-ink);
+  --tw-prose-headings: var(--color-ink);
+  --tw-prose-links: var(--color-accent);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-code: var(--color-ink);
+  --tw-prose-quotes: var(--color-muted);
+  --tw-prose-bullets: var(--color-faint);
+  --tw-prose-counters: var(--color-faint);
+  --tw-prose-hr: var(--color-line);
+  --tw-prose-th-borders: var(--color-line);
+  --tw-prose-td-borders: var(--color-line);
+  --tw-prose-pre-bg: #0a0c0d;
+  --tw-prose-pre-code: var(--color-ink);
+}
+.md :where(code):not(:where(pre *)) {
+  background: var(--color-raised);
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+  font-weight: 400;
+}
+.md :where(code):not(:where(pre *))::before,
+.md :where(code):not(:where(pre *))::after {
+  content: none;
+}
+.md pre {
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+}
+
+/* highlight.js, tuned to the palette */
+.hljs-keyword, .hljs-selector-tag, .hljs-built_in { color: #c792ea; }
+.hljs-string, .hljs-attr-value, .hljs-template-string { color: #9ee6a8; }
+.hljs-number, .hljs-literal { color: #f7b267; }
+.hljs-comment { color: #6b747c; font-style: italic; }
+.hljs-title, .hljs-function .hljs-title, .hljs-title.function_ { color: #82aaff; }
+.hljs-attr, .hljs-attribute, .hljs-property { color: #7fdbca; }
+.hljs-type, .hljs-class .hljs-title { color: #ffcb6b; }
+.hljs-variable, .hljs-params { color: #e6e9ec; }
+.hljs-meta { color: #89ddff; }
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+.caret::after {
+  content: "▍";
+  margin-left: 1px;
+  color: var(--color-accent);
+  animation: blink 1s steps(1) infinite;
+}

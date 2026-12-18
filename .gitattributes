@@ -1,0 +1,20 @@
+# Line endings: LF in the repository and in every checkout, on Windows and macOS alike (the Mac
+# build and its shell scripts need LF; Windows editors and tools handle it). Without this, Git for
+# Windows converts files to CRLF on checkout and warns about every file.
+* text=auto eol=lf
+
+# Windows command scripts keep CRLF.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Pictures, icons and fonts are never converted.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.icns binary
+*.woff binary
+*.woff2 binary
+*.ttf binary

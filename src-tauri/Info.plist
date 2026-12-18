@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Merged by Tauri into the Mac app's Info.plist. -->
+<plist version="1.0">
+<dict>
+	<!-- Agents and repeating tasks run on timers. With App Nap, macOS slows those timers down
+	     while AlienLink's window is hidden or covered, so a task set to repeat every 10 seconds
+	     could run far less often in the background. -->
+	<key>LSAppNapIsDisabled</key>
+	<true/>
+	<!-- Shown when macOS asks whether AlienLink may use the Mac's location (agents' get_location).
+	     Without it, Core Location never asks and gives no position. -->
+	<key>NSLocationUsageDescription</key>
+	<string>Agents use your location to answer questions about weather, local time and places near you.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Agents use your location to answer questions about weather, local time and places near you.</string>
+</dict>
+</plist>
