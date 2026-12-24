@@ -10,6 +10,14 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/alienlink/alienlink-desktop/releases/latest"><img alt="Download for Windows" src="https://img.shields.io/badge/Download%20for%20Windows-1F883D?style=for-the-badge" height="36"></a>
+  &nbsp;
+  <a href="https://github.com/alienlink/alienlink-desktop/releases/latest"><img alt="Download for macOS" src="https://img.shields.io/badge/Download%20for%20macOS-1F883D?style=for-the-badge" height="36"></a>
+  <br>
+  <sub>Free and open source · <a href="#download">Which file do I need?</a></sub>
+</p>
+
+<p align="center">
   <img alt="Windows" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows">
   <img alt="macOS" src="https://img.shields.io/badge/macOS-Apple%20Silicon%20%7C%20Intel-000000?logo=apple">
   <img alt="Tauri 2" src="https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri">
@@ -190,7 +198,8 @@ without admin rights.
 
 ## Download
 
-Get the latest installer from the [Releases](../../releases) page:
+Get the installer from the
+[latest release](https://github.com/alienlink/alienlink-desktop/releases/latest) (under **Assets**):
 
 | Platform | File |
 | --- | --- |
