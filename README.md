@@ -197,8 +197,11 @@ Get the latest installer from the [Releases](../../releases) page:
 | Windows 10/11 (x64) | `AlienLink_<version>_x64-setup.exe` or `AlienLink_<version>_x64_en-US.msi` |
 | macOS (Apple Silicon and Intel) | `AlienLink_<version>_universal.dmg` |
 
-The macOS app isn't notarized yet. The first time, right-click it and choose **Open**, or run
-`xattr -cr /Applications/AlienLink.app`.
+The installers aren't signed with a paid certificate yet, so your computer warns you the first time:
+
+- **Windows** may show "Windows protected your PC". Click **More info**, then **Run anyway**.
+- **macOS** says it can't check the app. Close that message, open **System Settings › Privacy & Security**, scroll down
+  and click **Open Anyway** (or run `xattr -cr /Applications/AlienLink.app`).
 
 On first launch, open **Models**: AlienLink installs the engine and suggests a first model that fits your computer.
 

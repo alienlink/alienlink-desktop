@@ -754,18 +754,30 @@ Pull requests run only the tests; **Actions › Build › Run workflow** starts 
 | `mac-tests` (`macos-latest`) | none: `cargo test --lib` on a Mac, where the macOS-only code (Metal, the GPU's share of RAM) is compiled and tested; the Mac app waits for it |
 | `windows` (`windows-latest`) | `AlienLink-windows`: NSIS `.exe` and `.msi` |
 | `macos` (`macos-latest`) | `AlienLink-macos`: universal `.dmg` (Apple Silicon + Intel) |
+| `release` (`ubuntu-latest`) | only for a version tag: a draft release with the installers and `SHA256SUMS.txt` |
 
 Nothing to set up: GitHub runs it once the file is pushed. Actions is free for public repositories (Windows and macOS
 runners included); private ones get a monthly allowance, with macOS minutes counted 10 times. Rust and npm downloads
 are cached between runs (`Swatinem/rust-cache`, `setup-node`'s npm cache).
 
-The Mac app is ad-hoc signed, so macOS says the developer can't be verified: right-click the app › **Open**, or run
-`xattr -cr /Applications/AlienLink.app`. To sign and notarize, add these repository secrets (Settings › Secrets and
-variables › Actions) from an Apple Developer account: `APPLE_CERTIFICATE`, `APPLE_CERTIFICATE_PASSWORD`,
-`APPLE_SIGNING_IDENTITY`, `APPLE_ID`, `APPLE_PASSWORD`, `APPLE_TEAM_ID`.
+The Mac app is ad-hoc signed, so macOS says it can't check the app: **System Settings › Privacy & Security › Open
+Anyway** (right-click › Open stopped working in macOS 15), or run `xattr -cr /Applications/AlienLink.app`. To sign and
+notarize, add these repository secrets (Settings › Secrets and variables › Actions) from an Apple Developer account:
+`APPLE_CERTIFICATE`, `APPLE_CERTIFICATE_PASSWORD`, `APPLE_SIGNING_IDENTITY`, `APPLE_ID`, `APPLE_PASSWORD`,
+`APPLE_TEAM_ID`.
 
 Locally: `npm run tauri build` (Windows), or `npm run tauri build -- --target universal-apple-darwin` on a Mac.
 Mac-only window settings live in `src-tauri/tauri.macos.conf.json`.
+
+### Making a release
+
+1. Set the new version in `package.json`, `src-tauri/tauri.conf.json` and `src-tauri/Cargo.toml`. Use plain numbers
+   (`0.2.0`): the `.msi` installer doesn't accept names like `0.2.0-beta`.
+2. Write what's new in `docs/RELEASE_NOTES.md`. It becomes the text of the release.
+3. Commit, push to `main` and wait for the build to pass.
+4. Tag that commit and push the tag: `git tag v0.2.0`, then `git push origin v0.2.0`. The build stops at once if the
+   tag doesn't match the version (`.github/check-version.cjs`).
+5. The workflow makes a **draft** release. Install and try each file from it, then click **Publish release** on GitHub.
 
 ## Layout
 
